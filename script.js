@@ -27,8 +27,11 @@ const observer = new IntersectionObserver(
 
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
-document.querySelector("#contact-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  event.currentTarget.querySelector(".form-success").classList.add("show");
-  event.currentTarget.reset();
-});
+const contactForm = document.querySelector("#contact-form");
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    event.currentTarget.querySelector(".form-success").classList.add("show");
+    event.currentTarget.reset();
+  });
+}
