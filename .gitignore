@@ -1,0 +1,13 @@
+# Design previews and source preparation files
+*-preview.png
+product-images-*.png
+transparent-products-*.png
+product-blue.png
+product-black-premium.png
+product-yellow-black.png
+product-cream.png
+product-white-blue.png
+remove-background.swift
+
+.DS_Store
+.tools/
