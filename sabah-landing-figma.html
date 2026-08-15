@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>صباح | صبحانه سلامتی، هرروز</title>
+<!--
+  صفحه فرود لبنیات صباح — آماده برای ورود به فیگما (html.to.design).
+  * عرض بوم ثابت ۱۴۴۰px است؛ همه بخش‌ها با flex چیده شده‌اند تا در فیگما به Auto layout تبدیل شوند.
+  * فونت: Vazirmatn از گوگل‌فونت (در فیگما هم موجود است).
+  * جای تصاویر با کادرهای برچسب‌دار «.ph» مشخص شده؛ در فیگما عکس واقعی را جایگزین کنید
+    یا هر div با کلاس ph را با <img src="..."> عوض کنید.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-900: #12351F;
+  --green-800: #16482B;
+  --green-700: #1B5C36;
+  --green-600: #22703F;
+  --green-400: #4E9A6B;
+  --green-100: #DDE9DE;
+  --green-50: #EEF4EE;
+  --tint: #F3F8F3;
+  --bg: #FBFAF6;
+  --white: #FFFFFF;
+  --ink: #1E2A22;
+  --body: #55605A;
+  --muted: #7C8A81;
+  --line: #E6EAE3;
+  --shadow-sm: 0 2px 10px rgba(18, 53, 31, .05);
+  --shadow-md: 0 10px 30px rgba(18, 53, 31, .07);
+}
+
+* { box-sizing: border-box; }
+html { direction: ltr; }
+body {
+  direction: rtl;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Vazirmatn", "Tahoma", sans-serif;
+  font-size: 14px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+svg { display: block; flex: none; }
+
+/* ==== canvas ==== */
+.page { width: 1440px; margin: 0 auto; background: var(--bg); overflow: hidden; }
+.container { width: 1280px; margin: 0 auto; }
+
+/* ==== image placeholders (replace with real photos in Figma) ==== */
+.ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #E3EDE2 0%, #F1F5EC 55%, #E8EFE6 100%);
+  color: #8A9A8C;
+  text-align: center;
+  overflow: hidden;
+}
+.ph span { font-size: 11px; font-weight: 500; line-height: 1.6; padding: 0 8px; }
+.ph.is-product { background: linear-gradient(135deg, #F7F4EA 0%, #FFFFFF 60%, #EFF4EC 100%); }
+.ph.is-dark { background: linear-gradient(135deg, #24623C 0%, #35784F 100%); color: #BFD9C6; }
+
+/* ==== buttons ==== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--green-700); color: var(--white); }
+.btn-outline { background: transparent; color: var(--green-700); border: 1px solid var(--green-100); }
+.btn-white { background: var(--white); color: var(--green-800); }
+.btn-ghost-white { background: transparent; color: var(--white); border: 1px solid rgba(255, 255, 255, .4); }
+.btn-sm { height: 40px; padding: 0 18px; font-size: 13px; }
+
+/* ==== section head ==== */
+.section { padding: 56px 0; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+.sec-title { font-size: 24px; font-weight: 800; color: var(--green-800); letter-spacing: -.2px; }
+.sec-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.sec-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--body); }
+
+/* ================= HEADER ================= */
+.header { height: 88px; background: var(--white); border-bottom: 1px solid var(--line); }
+.header-inner { height: 88px; display: flex; align-items: center; gap: 28px; }
+
+.brand { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.brand-mark {
+  width: 62px; height: 56px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--green-700);
+  border-radius: 16px 16px 22px 22px;
+  color: var(--white);
+  font-size: 20px; font-weight: 800; line-height: 1;
+  position: relative;
+}
+.brand-mark i { position: absolute; top: 6px; left: 50%; margin-left: -7px; }
+.brand-mark b { font-weight: 800; margin-top: 12px; }
+.brand-tag { font-size: 9px; font-weight: 600; color: var(--green-700); }
+
+.nav { display: flex; align-items: center; gap: 26px; margin-right: 22px; }
+.nav a { font-size: 13.5px; font-weight: 600; color: var(--body); display: flex; align-items: center; gap: 5px; }
+.nav a.is-active { color: var(--green-700); position: relative; }
+.nav a.is-active::after {
+  content: ""; position: absolute; right: 0; left: 0; bottom: -12px;
+  height: 2px; border-radius: 2px; background: var(--green-700);
+}
+
+.header-tools { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+.search {
+  width: 168px; height: 42px;
+  display: flex; align-items: center;
+  padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 21px;
+  color: var(--muted); font-size: 13px;
+}
+.search-btn {
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 50%;
+  color: var(--green-700); background: var(--white);
+}
+.shop-btn {
+  display: flex; align-items: center; gap: 8px;
+  height: 42px; padding: 0 18px;
+  border-radius: 21px;
+  background: var(--green-700); color: var(--white);
+  font-size: 13px; font-weight: 700;
+}
+
+/* ================= HERO ================= */
+.hero { background: linear-gradient(200deg, #F4F8F2 0%, #FBFAF6 60%); padding-top: 28px; }
+.hero-inner { display: flex; align-items: center; gap: 40px; }
+.hero-copy { width: 470px; flex: none; }
+.hero-copy h1 {
+  font-size: 58px; font-weight: 900; line-height: 1.28;
+  color: var(--green-800); letter-spacing: -1.5px;
+}
+.hero-copy p { margin-top: 20px; font-size: 15.5px; line-height: 2.1; color: var(--body); max-width: 420px; }
+.hero-actions { display: flex; gap: 12px; margin-top: 30px; }
+/* photo bleeds to the left edge of the canvas, as in the design */
+.hero-photo { flex: 1; height: 460px; margin-left: -80px; border-radius: 0 22px 22px 0; }
+
+/* feature strip */
+.features {
+  display: flex;
+  margin-top: -56px;
+  position: relative;
+  z-index: 2;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.feature { flex: 1; display: flex; align-items: center; gap: 14px; padding: 22px 24px; }
+.feature + .feature { border-right: 1px solid var(--line); }
+.feature-icon {
+  width: 46px; height: 46px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--green-50); color: var(--green-700);
+}
+.feature h4 { font-size: 14px; font-weight: 700; color: var(--ink); }
+.feature p { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+
+/* ================= CATEGORIES ================= */
+.cat-grid { display: flex; gap: 16px; }
+.cat-card {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px 10px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.cat-card .ph { height: 116px; border-radius: 12px; }
+.cat-card h4 { margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--green-800); }
+.cat-icon { margin: 8px auto 0; color: var(--green-400); }
+
+/* ================= FEATURED PRODUCT ================= */
+.featured {
+  display: flex; align-items: center; gap: 30px;
+  padding: 34px 44px;
+  background: linear-gradient(255deg, #E9F1E7 0%, #F6F9F2 55%, #FFFFFF 100%);
+  border: 1px solid var(--green-100);
+  border-radius: 22px;
+}
+.featured-copy { flex: 1; }
+.featured-eyebrow { font-size: 12px; font-weight: 700; color: var(--green-400); }
+.featured h2 { margin-top: 6px; font-size: 30px; font-weight: 900; color: var(--green-800); letter-spacing: -.6px; }
+.featured .lead { margin-top: 6px; font-size: 14.5px; font-weight: 600; color: var(--body); }
+.featured-list { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 20px; max-width: 560px; }
+.featured-list li { width: 250px; display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--body); }
+.tick {
+  width: 18px; height: 18px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--green-700); color: var(--white);
+}
+.featured-actions { display: flex; gap: 12px; margin-top: 24px; }
+.featured-photo { width: 380px; height: 250px; flex: none; border-radius: 18px; }
+
+/* ================= PROCESS ================= */
+.process-track { position: relative; display: flex; align-items: flex-start; padding-top: 8px; }
+.process-line {
+  position: absolute; top: 62px; right: 110px; left: 110px;
+  border-top: 2px dashed var(--green-100);
+  z-index: 0;
+}
+.step { flex: 1; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.step:first-child { margin-top: 28px; }
+.step-media { position: relative; width: 108px; height: 108px; }
+.step-media .ph { width: 108px; height: 108px; border-radius: 50%; border: 4px solid var(--white); box-shadow: var(--shadow-sm); }
+.step-num {
+  position: absolute; top: 38px; left: -14px;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--green-700); color: var(--white);
+  font-size: 13px; font-weight: 700;
+  border: 3px solid var(--bg);
+}
+.step h4 { margin-top: 14px; font-size: 14px; font-weight: 700; color: var(--green-800); }
+.step p { font-size: 11.5px; color: var(--muted); line-height: 1.8; max-width: 150px; }
+
+/* ================= QUALITY ================= */
+.quality { display: flex; gap: 20px; align-items: stretch; }
+.quality-copy {
+  width: 372px; flex: none;
+  background: var(--tint);
+  border: 1px solid var(--green-100);
+  border-radius: 20px;
+  padding: 28px 26px;
+}
+.quality-copy h2 { font-size: 23px; font-weight: 800; color: var(--green-800); }
+.quality-copy p { margin-top: 10px; font-size: 13px; line-height: 2.1; color: var(--body); }
+.certs { display: flex; gap: 14px; margin-top: 22px; }
+.cert { flex: 1; text-align: center; }
+.cert-badge {
+  width: 62px; height: 62px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px solid var(--green-100); border-radius: 50%;
+  background: var(--white); color: var(--green-700);
+  font-size: 12px; font-weight: 800; line-height: 1.25;
+}
+.cert-badge small { font-size: 8px; font-weight: 600; color: var(--muted); }
+.cert-name { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--ink); }
+.cert-desc { font-size: 9.5px; color: var(--muted); line-height: 1.6; }
+
+.quality-panel {
+  flex: 1;
+  display: flex; align-items: center; gap: 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+.stats { flex: 1; display: flex; }
+.stat { flex: 1; text-align: center; padding: 0 8px; }
+.stat b { display: block; direction: ltr; font-size: 26px; font-weight: 900; color: var(--green-700); line-height: 1.3; }
+.stat span { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
+.stat .stat-icon { margin: 10px auto 8px; color: var(--green-400); }
+.stat p { font-size: 10.5px; color: var(--muted); line-height: 1.7; }
+.quality-photo { width: 250px; height: 216px; flex: none; border-radius: 16px; }
+
+/* ================= BLOG ================= */
+.blog-grid { display: flex; gap: 20px; }
+.post {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.post-media { position: relative; }
+.post-media .ph { height: 170px; }
+.post-tag {
+  position: absolute; top: 12px; right: 12px;
+  height: 26px; padding: 0 12px;
+  display: inline-flex; align-items: center;
+  background: rgba(255, 255, 255, .92);
+  border-radius: 13px;
+  font-size: 10.5px; font-weight: 700; color: var(--green-700);
+}
+.post-body { padding: 18px 20px 20px; }
+.post-body h3 { font-size: 15px; font-weight: 700; color: var(--green-800); line-height: 1.7; }
+.post-body p { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.9; }
+.post-date { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 11px; color: var(--muted); }
+
+/* ================= CTA ================= */
+.cta {
+  display: flex; align-items: center; gap: 30px;
+  background: var(--green-800);
+  border-radius: 20px;
+  padding: 30px 40px;
+  color: var(--white);
+}
+.cta-copy { flex: 1; }
+.cta h2 { font-size: 26px; font-weight: 800; }
+.cta p { margin-top: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .78); }
+.cta-actions { display: flex; gap: 12px; margin-top: 22px; }
+.cta-photo { width: 400px; height: 160px; flex: none; border-radius: 14px; }
+
+/* ================= FOOTER ================= */
+.footer { margin-top: 56px; background: var(--green-800); color: rgba(255, 255, 255, .75); }
+.footer-top { display: flex; gap: 40px; padding: 46px 0 34px; }
+.footer-col { flex: 1; }
+.footer-col.is-about { width: 330px; flex: none; }
+.footer h4 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+.footer p { font-size: 12.5px; line-height: 2.1; }
+.footer-links li { font-size: 12.5px; line-height: 2.4; }
+.socials { display: flex; gap: 10px; margin-top: 18px; }
+.social {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%;
+  color: var(--white);
+}
+.contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.9; }
+.contact-item svg { margin-top: 5px; color: rgba(255, 255, 255, .6); }
+.footer-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0 22px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .6);
+}
+.footer-bottom .credit { flex: none; }
+.footer-bottom .copy { flex: 1; text-align: center; }
+.footer-bottom .spacer { width: 150px; flex: none; }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">
+          <i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></i>
+          <b>صباح</b>
+        </span>
+        <span class="brand-tag">صبحانه سلامتی، هرروز</span>
+      </a>
+
+      <nav class="nav">
+        <a class="is-active" href="#">خانه</a>
+        <a href="#">
+          محصولات
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+        <a href="#">درباره ما</a>
+        <a href="#">سلامتی و تغذیه</a>
+        <a href="#">مجله صباح</a>
+        <a href="#">تماس با ما</a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="search">جستجو</div>
+        <button class="search-btn" type="button" aria-label="جستجو">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="shop-btn" href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          فروشگاه آنلاین
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>صبح،<br>سلامتی مباره</h1>
+        <p>از دل طبیعت خالص به سفره شما می‌آید. محصولات لبنی تازه، سالم و با کیفیت صباح.</p>
+        <div class="hero-actions">
+          <a class="btn btn-outline" href="#">درباره ما بیشتر بدانید</a>
+          <a class="btn btn-primary" href="#">
+            مشاهده محصولات
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ph hero-photo">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <span>تصویر اصلی: خانواده در حال صرف صبحانه با محصولات صباح</span>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h4>تغذیه سالم برای همه</h4>
+            <p>برای تمام اعضای خانواده</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+          </div>
+          <div>
+            <h4>بدون مواد نگهدارنده</h4>
+            <p>سلامت شما اولویت ماست</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h4>کنترل کیفیت دقیق</h4>
+            <p>آزمایش‌های روزانه و استاندارد جهانی</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20v-8"/><path d="M12 12C9 12 7 10 7 7c3 0 5 2 5 5Z"/><path d="M12 12c3 0 5-2 5-5-3 0-5 2-5 5Z"/></svg>
+          </div>
+          <div>
+            <h4>از دل طبیعت به سفره شما</h4>
+            <p>تازگی و کیفیت در هر محصول</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">دسته‌بندی محصولات</h2>
+        <a class="sec-link" href="#">
+          مشاهده همه محصولات
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: شیر</span></div>
+          <h4>شیر</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v3.4a2 2 0 0 1-.3 1L7 9.5A3 3 0 0 0 6.5 11V20a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-9a3 3 0 0 0-.5-1.5l-1.7-3.1a2 2 0 0 1-.3-1V2"/><path d="M6.5 13h11"/></svg></div>
+        </div>
+
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: پنیر و لبنیات</span></div>
+          <h4>پنیر و لبنیات</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M3 12 14 5l7 7"/><circle cx="8" cy="16" r="1"/><circle cx="14" cy="15.5" r="1"/></svg></div>
+        </div>
+
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: ماست</span></div>
+          <h4>ماست</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9Z"/><path d="M4 5h16v3H4z"/></svg></div>
+        </div>
+
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: نوشیدنی لبنی</span></div>
+          <h4>نوشیدنی‌های لبنی</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3l2 3v11a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3V8l2-3Z"/><path d="M8 13h8"/></svg></div>
+        </div>
+
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: خامه و کره</span></div>
+          <h4>خامه و کره</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16a0 0 0 0 1 0 0 6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6Z"/><path d="M7 14a5 5 0 0 1 10 0"/><path d="M12 5v4"/></svg></div>
+        </div>
+
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: انواع پنیر</span></div>
+          <h4>پنیرها</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v8H4z"/><path d="m4 10 8-5 8 5"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></div>
+        </div>
+
+        <div class="cat-card">
+          <div class="ph"><span>تصویر: محصولات محلی</span></div>
+          <h4>محصولات محلی</h4>
+          <div class="cat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 12H7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M9 14h6"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PRODUCT ================= -->
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="featured">
+        <div class="featured-copy">
+          <div class="featured-eyebrow">محصول ویژه</div>
+          <h2>پنیر خامه‌ای صباح</h2>
+          <p class="lead">طعم خامه‌ای، طبیعی و بی‌نظیر</p>
+
+          <ul class="featured-list">
+            <li><span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> تهیه‌شده از شیر تازه گاو</li>
+            <li><span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> سرشار از کلسیم و پروتئین</li>
+            <li><span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> بدون مواد نگهدارنده</li>
+            <li><span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> مناسب برای صبحانه و آشپزی</li>
+            <li><span class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span> بافت نرم و خامه‌ای</li>
+          </ul>
+
+          <div class="featured-actions">
+            <a class="btn btn-primary btn-sm" href="#">
+              مشاهده محصول
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </a>
+            <a class="btn btn-outline btn-sm" href="#">اطلاعات بیشتر</a>
+          </div>
+        </div>
+
+        <div class="ph is-product featured-photo">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>تصویر محصول: سطل پنیر خامه‌ای صباح</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">از مزرعه تا سفره</h2>
+          <p class="sec-sub">مسیر شفاف تولید محصولات صباح</p>
+        </div>
+      </div>
+
+      <div class="process-track">
+        <div class="process-line"></div>
+
+        <div class="step">
+          <div class="step-media">
+            <div class="ph"><span>دامداری</span></div>
+            <div class="step-num">۱</div>
+          </div>
+          <h4>تغذیه سالم دام</h4>
+          <p>خوراک طبیعی و متعادل</p>
+        </div>
+
+        <div class="step">
+          <div class="step-media">
+            <div class="ph"><span>دوشش</span></div>
+            <div class="step-num">۲</div>
+          </div>
+          <h4>دوشیدن بهداشتی</h4>
+          <p>با دستگاه‌های مدرن</p>
+        </div>
+
+        <div class="step">
+          <div class="step-media">
+            <div class="ph"><span>آزمایشگاه</span></div>
+            <div class="step-num">۳</div>
+          </div>
+          <h4>کنترل کیفیت</h4>
+          <p>آزمایش در هر مرحله</p>
+        </div>
+
+        <div class="step">
+          <div class="step-media">
+            <div class="ph"><span>خط تولید</span></div>
+            <div class="step-num">۴</div>
+          </div>
+          <h4>تولید استاندارد</h4>
+          <p>تحت استانداردهای بهداشتی</p>
+        </div>
+
+        <div class="step">
+          <div class="step-media">
+            <div class="ph"><span>سفره</span></div>
+            <div class="step-num">۵</div>
+          </div>
+          <h4>رسیدن به سفره شما</h4>
+          <p>تازه، سالم و خوشمزه</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUALITY & STATS ================= -->
+  <section class="section" style="padding-top: 16px;">
+    <div class="container quality">
+      <div class="quality-copy">
+        <h2>کیفیت، تعهد ماست</h2>
+        <p>ما کیفیت را با رعایت بالاترین استانداردهای بین‌المللی تولید می‌کنیم و به سلامت و رضایت شما تضمین می‌دهیم.</p>
+
+        <div class="certs">
+          <div class="cert">
+            <div class="cert-badge">ISO<small>22000</small></div>
+            <div class="cert-name">ISO 22000</div>
+            <div class="cert-desc">مدیریت ایمنی غذا</div>
+          </div>
+          <div class="cert">
+            <div class="cert-badge">HACCP</div>
+            <div class="cert-name">HACCP</div>
+            <div class="cert-desc">تحلیل خطر و کنترل نقاط بحرانی</div>
+          </div>
+          <div class="cert">
+            <div class="cert-badge">GMP</div>
+            <div class="cert-name">GMP</div>
+            <div class="cert-desc">تولید بهداشتی استاندارد</div>
+          </div>
+          <div class="cert">
+            <div class="cert-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg></div>
+            <div class="cert-name">HALAL</div>
+            <div class="cert-desc">گواهی حلال</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quality-panel">
+        <div class="stats">
+          <div class="stat">
+            <b>31</b>
+            <span>سال</span>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+            <p>سابقه در تولید لبنیات با کیفیت</p>
+          </div>
+          <div class="stat">
+            <b>+150</b>
+            <span>محصول</span>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-9-5-9 5v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            <p>متنوع و متناسب با نیاز خانواده</p>
+          </div>
+          <div class="stat">
+            <b>12</b>
+            <span>استان</span>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M2 21h20"/></svg></div>
+            <p>حضور گسترده در سراسر کشور</p>
+          </div>
+          <div class="stat">
+            <b>31</b>
+            <span>جایزه</span>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></div>
+            <p>تقدیر در جشنواره‌ها و نمایشگاه‌ها</p>
+          </div>
+        </div>
+
+        <div class="ph quality-photo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span>تصویر: کارشناس آزمایشگاه</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BLOG ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">مجله صباح</h2>
+        <a class="sec-link" href="#">
+          مشاهده همه مقالات
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="blog-grid">
+        <article class="post">
+          <div class="post-media">
+            <div class="ph"><span>تصویر مقاله</span></div>
+            <span class="post-tag">سلامتی و تغذیه</span>
+          </div>
+          <div class="post-body">
+            <h3>فواید لبنیات در رژیم غذایی روزانه</h3>
+            <p>لبنیات منبع عالی کلسیم و پروتئین است و برای سلامت استخوان‌ها و بدن ضروری است.</p>
+            <div class="post-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              ۱ اردیبهشت ۱۴۰۴
+            </div>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="post-media">
+            <div class="ph"><span>تصویر مقاله</span></div>
+            <span class="post-tag">دستورهای صبحانه</span>
+          </div>
+          <div class="post-body">
+            <h3>صبحانه سالم با محصولات صباح</h3>
+            <p>با محصولات صباح یک صبحانه سالم، سریع و مقوی برای خانواده تهیه کنید.</p>
+            <div class="post-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              ۱ اردیبهشت ۱۴۰۴
+            </div>
+          </div>
+        </article>
+
+        <article class="post">
+          <div class="post-media">
+            <div class="ph"><span>تصویر مقاله</span></div>
+            <span class="post-tag">توصیه متخصص</span>
+          </div>
+          <div class="post-body">
+            <h3>چرا شیر تازه برای کودکان مهم است؟</h3>
+            <p>متخصصان تغذیه درباره اهمیت مصرف شیر تازه و لبنیات در سنین رشد می‌گویند.</p>
+            <div class="post-date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              ۱ اردیبهشت ۱۴۰۴
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="cta">
+        <div class="cta-copy">
+          <h2>به خانواده بزرگ صباح بپیوندید</h2>
+          <p>همکاری با ما، رشد مشترک و آینده‌ای سالم‌تر.</p>
+          <div class="cta-actions">
+            <a class="btn btn-white btn-sm" href="#">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+              فرصت‌های همکاری
+            </a>
+            <a class="btn btn-ghost-white btn-sm" href="#">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              درخواست نمایندگی
+            </a>
+          </div>
+        </div>
+
+        <div class="ph is-dark cta-photo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V7h11v10H2Z"/><path d="M13 10h4l4 4v3h-8v-7Z"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>
+          <span>تصویر: کامیون توزیع صباح</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col is-about">
+          <h4>درباره صباح</h4>
+          <p>صباح با بیش از سه دهه تجربه در تولید محصولات لبنی سالم و با کیفیت، همراه خانواده‌های ایرانی است.</p>
+          <div class="socials">
+            <a class="social" href="#" aria-label="اینستاگرام">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></svg>
+            </a>
+            <a class="social" href="#" aria-label="تلگرام">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z"/><path d="m9 13 8-6"/></svg>
+            </a>
+            <a class="social" href="#" aria-label="لینکدین">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7"/><path d="M8 7v.5"/><path d="M12 17v-4a2.5 2.5 0 0 1 5 0v4"/></svg>
+            </a>
+            <a class="social" href="#" aria-label="ایمیل">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <ul class="footer-links">
+            <li><a href="#">خانه</a></li>
+            <li><a href="#">محصولات</a></li>
+            <li><a href="#">سلامتی و تغذیه</a></li>
+            <li><a href="#">مجله صباح</a></li>
+            <li><a href="#">تماس با ما</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>خدمات مشتریان</h4>
+          <ul class="footer-links">
+            <li><a href="#">پرسش‌های متداول</a></li>
+            <li><a href="#">پیگیری سفارش</a></li>
+            <li><a href="#">شرایط ارسال</a></li>
+            <li><a href="#">ضمانت و بازگشت کالا</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>اطلاعات تماس</h4>
+          <div class="contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            <span>021-12345678</span>
+          </div>
+          <div class="contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            <span>info@sabahdairy.com</span>
+          </div>
+          <div class="contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>تهران، کیلومتر ۱۵ جاده کرج، صنایع غذایی صباح</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="credit">طراحی و توسعه: صباح دیجیتال</div>
+        <div class="copy">کلیه حقوق این وب‌سایت متعلق به صنایع غذایی صباح می‌باشد.</div>
+        <div class="spacer"></div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
