@@ -15,3 +15,7 @@ remove-background.swift
 # Python bytecode (generated when running skill scripts)
 __pycache__/
 *.pyc
+
+# Node
+node_modules/
+dist/
