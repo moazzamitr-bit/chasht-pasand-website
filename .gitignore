@@ -11,3 +11,7 @@ remove-background.swift
 
 .DS_Store
 .tools/
+
+# Python bytecode (generated when running skill scripts)
+__pycache__/
+*.pyc
